@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Offers | MediSure Express</title>
+    <style>
+        body {
+            background: #f3f4f6;
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            color: #40b9b3;
+            margin-bottom: 1rem;
+        }
+
+        .offers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .offer-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            text-align: left;
+            transition: transform 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .offer-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-card p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .offer-btn {
+            background: #40b9b3;
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            margin-top: 2rem;
+            background: #e74c3c;
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔥 Exclusive Offers & Deals 🔥</h1>
+
+    <div class="offers-container">
+        <div class="offer-card">
+            <h3>Flat 50% Off</h3>
+            <p>On all wellness products. Limited time only!</p>
+            <button class="offer-btn">Grab Now</button>
+        </div>
+
+        <div class="offer-card">
+            <h3>Buy 1 Get 1 Free</h3>
+            <p>On select skincare products. Hurry up!</p>
+            <button class="offer-btn">Shop Now</button>
+        </div>
+
+        <div class="offer-card">
+            <h3>Free Delivery!</h3>
+            <p>On orders above Rs. 500. Enjoy fast and free delivery!</p>
+            <button class="offer-btn">Order Now</button>
+        </div>
+    </div>
+
+    <!-- Back Button Logic -->
+    <button class="back-btn" onclick="goBack()">Back to Home</button>
+
+    <script>
+        function goBack() {
+            // Check referrer to determine previous page
+            if (document.referrer.includes("index.php")) {
+                window.location.href = "index.php";
+            } else if (document.referrer.includes("index.html")) {
+                window.location.href = "index.html";
+            } else {
+                window.history.back(); // Default fallback
+            }
+        }
+    </script>
+</body>
+</html>

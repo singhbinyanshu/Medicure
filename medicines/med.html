@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medisure Express</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for search button animation */
+        .search-button {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .search-button:hover {
+            transform: scale(1.05);
+            background-color: #0d9488; /* A darker shade of teal */
+        }
+
+        /* Custom CSS for close button */
+        .close-button {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            cursor: pointer;
+            color: #555;
+            transition: color 0.2s ease;
+        }
+        .close-button:hover {
+            color: #000;
+        }
+
+        /* Custom styles for search input */
+        #searchInput {
+            color: #333; /* Dark text color for visibility */
+            background-color: white; /* White background for input */
+        }
+
+        /* Product Card Custom Styling */
+        .medicine-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .medicine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom Footer Styling */
+        .footer {
+            background-color: #2d3748;
+            color: white;
+            padding: 20px;
+        }
+        .footer a {
+            color: #38b2ac;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+    <!-- Header -->
+    <header class="bg-teal-600 text-white p-4 flex justify-between items-center shadow-md">
+        <div class="text-2xl font-bold">Medisure Express</div>
+        <div class="w-1/3 flex items-center gap-2">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search for medicines"
+                class="w-full p-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                oninput="searchMedicines()"
+                onkeydown="if(event.key === 'Enter') searchMedicines()"
+            >
+            <button type="button" class="search-button bg-teal-500 text-white p-2 rounded-md shadow-md hover:bg-teal-700" onclick="searchMedicines()">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Category Button -->
+    <button class="bg-teal-500 text-white py-2 px-4 rounded-md shadow-md m-4 hover:bg-teal-600 transition-all" onclick="toggleFilter()">☰ CATEGORY</button>
+
+    <!-- Filter Panel -->
+    <div id="filterPanel" class="hidden absolute bg-white p-6 rounded-md shadow-md left-4 top-20 w-64">
+        <span class="close-button text-xl" onclick="toggleFilter()">×</span>
+        <h5 class="font-semibold mb-4">Categories</h5>
+        <label class="block mb-2"><input type="checkbox" class="filter-option" value="antibiotics"> Antibiotics</label>
+        <label class="block mb-2"><input type="checkbox" class="filter-option" value="pain-relievers"> Pain Relievers</label>
+        <label class="block mb-2"><input type="checkbox" class="filter-option" value="diabetes-care"> Diabetes Care</label>
+        <label class="block mb-2"><input type="checkbox" class="filter-option" value="cold-flu"> Cold & Flu</label>
+        <label class="block mb-2"><input type="checkbox" class="filter-option" value="vitamins"> Vitamins</label>
+        <button class="mt-4 w-full bg-teal-500 text-white px-4 py-2 rounded-md hover:bg-teal-600 transition-all" onclick="applyFilters()">Apply</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto p-6">
+        <h2 class="text-center text-3xl font-semibold mb-8">Medicines</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="medicineGrid">
+            <!-- Medicine Cards -->
+            <div class="medicine-card antibiotics bg-white p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/150" alt="Amoxicillin" class="w-full h-40 object-cover rounded-md">
+                <h4 class="text-lg font-semibold mt-2">Amoxicillin</h4>
+                <p class="text-gray-600">₹150</p>
+                <p class="text-gray-500 text-sm mt-2">Amoxicillin is an antibiotic used to treat a wide variety of bacterial infections.</p>
+                <button class="mt-2 bg-teal-500 text-white px-4 py-2 rounded-md hover:bg-teal-600 transition-all">Add to Cart</button>
+                <button class="mt-2 bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 transition-all">Buy Now</button>
+            </div>
+            <div class="medicine-card pain-relievers bg-white p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/150" alt="Paracetamol" class="w-full h-40 object-cover rounded-md">
+                <h4 class="text-lg font-semibold mt-2">Paracetamol</h4>
+                <p class="text-gray-600">₹100</p>
+                <p class="text-gray-500 text-sm mt-2">Paracetamol is commonly used to relieve pain and reduce fever.</p>
+                <button class="mt-2 bg-teal-500 text-white px-4 py-2 rounded-md hover:bg-teal-600 transition-all">Add to Cart</button>
+                <button class="mt-2 bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 transition-all">Buy Now</button>
+            </div>
+            <div class="medicine-card pain-relievers bg-white p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/150" alt="Ibuprofen" class="w-full h-40 object-cover rounded-md">
+                <h4 class="text-lg font-semibold mt-2">Ibuprofen</h4>
+                <p class="text-gray-600">₹250</p>
+                <p class="text-gray-500 text-sm mt-2">Ibuprofen is used for relieving pain, inflammation, and fever.</p>
+                <button class="mt-2 bg-teal-500 text-white px-4 py-2 rounded-md hover:bg-teal-600 transition-all">Add to Cart</button>
+                <button class="mt-2 bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 transition-all">Buy Now</button>
+            </div>
+            <div class="medicine-card diabetes-care bg-white p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow">
+                <img src="https://via.placeholder.com/150" alt="Metformin" class="w-full h-40 object-cover rounded-md">
+                <h4 class="text-lg font-semibold mt-2">Metformin</h4>
+                <p class="text-gray-600">₹200</p>
+                <p class="text-gray-500 text-sm mt-2">Metformin is used to improve blood sugar control in people with type 2 diabetes.</p>
+                <button class="mt-2 bg-teal-500 text-white px-4 py-2 rounded-md hover:bg-teal-600 transition-all">Add to Cart</button>
+                <button class="mt-2 bg-yellow-500 text-white px-4 py-2 rounded-md hover:bg-yellow-600 transition-all">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="text-center">
+            <p>&copy; 2025 Medisure Express. All rights reserved.</p>
+            <p><a href="#">Terms and Conditions</a> | <a href="#">Privacy Policy</a></p>
+            <p>Contact us at: <a href="mailto:info@medisureexpress.com">info@medisureexpress.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle filter panel
+        function toggleFilter() {
+            var panel = document.getElementById('filterPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        // Apply category filters
+        function applyFilters() {
+            var checkboxes = document.querySelectorAll('.filter-option:checked');
+            var selectedCategories = Array.from(checkboxes).map(cb => cb.value);
+            
+            document.querySelectorAll('.medicine-card').forEach(card => {
+                card.style.display = selectedCategories.length === 0 || selectedCategories.includes(card.classList[1]) ? 'block' : 'none';
+            });
+        }
+
+        // Search functionality
+        function searchMedicines() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+            const medicineCards = document.querySelectorAll('.medicine-card');
+
+            medicineCards.forEach(card => {
+                const medicineName = card.querySelector('h4').textContent.toLowerCase();
+                if (medicineName.includes(searchQuery)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
